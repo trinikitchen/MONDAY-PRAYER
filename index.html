@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monday Puja • Shani & Navagraha Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .mantra-text {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.85;
+        }
+
+        .timer-card {
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-orange-50 min-h-screen pb-12">
+
+    <!-- Coded By ALLSAUCE Header -->
+    <div class="bg-gradient-to-br from-indigo-700 to-purple-700 py-8 text-center shadow-md">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="flex items-center justify-center gap-3 mb-1">
+                <div class="w-8 h-px bg-white/60"></div>
+                <span class="text-xs tracking-[3px] uppercase font-medium text-white/90">Monday Sadhana</span>
+                <div class="w-8 h-px bg-white/60"></div>
+            </div>
+            <h1 class="heading-font text-4xl font-bold tracking-tight text-white">Monday Puja</h1>
+            <p class="text-indigo-100 mt-1 text-lg">Navagraha & Tabeej Ritual</p>
+            
+            <div class="mt-6 inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-3xl">
+                <span class="text-sm text-white/90">Coded By</span>
+                <span class="font-bold text-xl tracking-wider text-white">ALLSAUCE</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-6 pt-8">
+
+        <!-- Main Instructions -->
+        <div class="bg-white rounded-3xl shadow-sm p-8 mb-8">
+            <h2 class="text-3xl font-semibold text-purple-900 mb-6">ON MONDAYS DO THE FOLLOWING:</h2>
+            
+            <div class="space-y-8 text-gray-700">
+                <div>
+                    <p class="font-medium text-purple-800">Get up early and do the following:</p>
+                    <p class="mt-2">Offer water on a plant while chanting:</p>
+                    <div class="mantra-text bg-indigo-50 border border-indigo-100 rounded-2xl p-5 mt-3 text-center text-xl text-indigo-900">
+                        OM SOAM SOAMAYA NAMAH
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">Until all the water is done.</p>
+                </div>
+
+                <div>
+                    <p class="font-medium text-purple-800">Take the Tabeej and do as follows:</p>
+                    <div class="space-y-2 mt-4" id="tabeej-checklist"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 40 Minute Mantra Session -->
+        <div class="bg-white rounded-3xl shadow-sm p-8 mb-8 timer-card">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="inline-block px-4 py-1 bg-purple-100 text-purple-700 text-sm font-semibold rounded-2xl">STEP 16</span>
+                    <h3 class="text-2xl font-semibold text-purple-900 mt-3">Chant Mantras for 40 Minutes</h3>
+                </div>
+                <div class="text-right">
+                    <div id="forty-status" class="text-xs px-4 py-1 bg-green-100 text-green-700 rounded-full font-medium">READY</div>
+                </div>
+            </div>
+            
+            <div id="forty-timer-display" class="text-7xl font-mono font-semibold text-purple-900 text-center mb-6">40:00</div>
+            
+            <div class="grid grid-cols-3 gap-3">
+                <button onclick="startFortyTimer()" 
+                        class="py-4 bg-purple-600 text-white font-medium rounded-3xl hover:bg-purple-700">START</button>
+                <button onclick="pauseFortyTimer()" 
+                        class="py-4 bg-white border border-purple-300 font-medium rounded-3xl hover:bg-purple-50">PAUSE</button>
+                <button onclick="resetFortyTimer()" 
+                        class="py-4 bg-red-100 text-red-700 font-medium rounded-3xl hover:bg-red-200">RESET</button>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-4">Total 40 minutes of mantra chanting</p>
+        </div>
+
+        <!-- 3-Minute Mantras -->
+        <div class="bg-white rounded-3xl shadow-sm p-8">
+            <h3 class="text-2xl font-semibold text-purple-900 mb-6">STEP 17: Chant each mantra below for <span class="text-red-600">3 minutes</span></h3>
+            
+            <div class="space-y-8" id="three-min-mantras"></div>
+        </div>
+
+        <div class="text-center mt-12 text-xs text-gray-400">
+            Monday Navagraha & Tabeej Ritual • 108 Day Practice<br>
+            Jai Shani Dev • Jai Guru Dev
+        </div>
+    </div>
+
+    <script>
+        // Tabeej Checklist
+        const tabeejItems = [
+            "01- WASH THE TABEEJ WITH WATER",
+            "02- WASH THE TABEEJ WITH MILK",
+            "03- WASH THE TABEEJ WITH GHAND TOYAM WATER",
+            "04- WASH THE TABEEJ WITH SHUDH WATER",
+            "05- WASH THE TABEEJ WITH GANGA JAL",
+            "06- DRY THE TABEEJ",
+            "07- OFFER CANDAN",
+            "08- OFFER HARDI",
+            "09- OFFER SINDOOR",
+            "10- OFFER A FLOWER",
+            "11- OFFER AGARBATI",
+            "12- OFFER ARTI WITH GHEE DEYA",
+            "13- OFFER A FRUIT AS PERSAD (NOT TO EAT IT !)",
+            "14- OFFER A TULSI LEAF",
+            "15- OFFER A COIN"
+        ];
+
+        function renderTabeejChecklist() {
+            const container = document.getElementById('tabeej-checklist');
+            container.innerHTML = tabeejItems.map((text, index) => {
+                const id = `tabeej_${index}`;
+                const checked = localStorage.getItem(id) === 'true';
+                return `
+                    <label onclick="toggleTabeejCheck('${id}', this)" 
+                           class="flex items-center gap-4 px-5 py-4 bg-white border border-purple-100 hover:border-purple-200 rounded-2xl cursor-pointer ${checked ? 'line-through opacity-70 bg-purple-50' : ''}">
+                        <input type="checkbox" ${checked ? 'checked' : ''} class="w-5 h-5 accent-purple-600">
+                        <span class="flex-1 text-purple-900">${text}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function toggleTabeejCheck(id, el) {
+            const isChecked = localStorage.getItem(id) === 'true';
+            localStorage.setItem(id, !isChecked);
+            renderTabeejChecklist();
+        }
+
+        // 40 Minute Timer
+        let fortyTimeLeft = 2400; // 40 minutes in seconds
+        let fortyInterval = null;
+        let fortyRunning = false;
+
+        function updateFortyDisplay() {
+            const min = String(Math.floor(fortyTimeLeft / 60)).padStart(2, '0');
+            const sec = String(fortyTimeLeft % 60).padStart(2, '0');
+            document.getElementById('forty-timer-display').textContent = `${min}:${sec}`;
+        }
+
+        function startFortyTimer() {
+            if (fortyRunning) return;
+            fortyRunning = true;
+            document.getElementById('forty-status').textContent = 'RUNNING';
+            document.getElementById('forty-status').className = 'text-xs px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full font-medium';
+
+            fortyInterval = setInterval(() => {
+                if (fortyTimeLeft > 0) {
+                    fortyTimeLeft--;
+                    updateFortyDisplay();
+                } else {
+                    clearInterval(fortyInterval);
+                    fortyRunning = false;
+                    document.getElementById('forty-status').textContent = 'COMPLETE';
+                    alert("🌟 40 minutes of mantra chanting completed!");
+                }
+            }, 1000);
+        }
+
+        function pauseFortyTimer() {
+            clearInterval(fortyInterval);
+            fortyRunning = false;
+            document.getElementById('forty-status').textContent = 'PAUSED';
+        }
+
+        function resetFortyTimer() {
+            clearInterval(fortyInterval);
+            fortyTimeLeft = 2400;
+            fortyRunning = false;
+            updateFortyDisplay();
+            document.getElementById('forty-status').textContent = 'READY';
+        }
+
+        // 3-Minute Mantras
+        const threeMinMantras = [
+            "OM SHUK RAA YA NAMAH",
+            "OM BHRIHASPATIEA NAMAH",
+            "OM SHANI YEA NAMAH",
+            "OM RAA HU WAY NAMAH",
+            "OM KETU WAY NAMAH",
+            "OM SURYA YA NAMAH",
+            "OM SOAM AYA NAMAH",
+            "OM MANGALAYA NAMAH",
+            "OM BUDH AYA NAMAH"
+        ];
+
+        function renderThreeMinMantras() {
+            const container = document.getElementById('three-min-mantras');
+            container.innerHTML = threeMinMantras.map((mantra, i) => {
+                const timerId = `timer_${i}`;
+                return `
+                    <div class="timer-card border border-purple-200 rounded-3xl p-6 bg-white">
+                        <div class="mantra-text text-xl text-center text-purple-900 mb-6">${mantra}</div>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-medium text-purple-700">3-Minute Timer</span>
+                            <span id="${timerId}-status" class="text-xs px-4 py-1 bg-green-100 text-green-700 rounded-full font-medium">READY</span>
+                        </div>
+                        
+                        <div id="${timerId}-display" class="text-6xl font-mono font-semibold text-purple-900 text-center mb-6">03:00</div>
+                        
+                        <div class="grid grid-cols-3 gap-3">
+                            <button onclick="startThreeMinTimer(${i})" 
+                                    class="py-3 bg-purple-600 text-white font-medium rounded-3xl hover:bg-purple-700">START</button>
+                            <button onclick="pauseThreeMinTimer(${i})" 
+                                    class="py-3 bg-white border border-purple-300 font-medium rounded-3xl hover:bg-purple-50">PAUSE</button>
+                            <button onclick="resetThreeMinTimer(${i})" 
+                                    class="py-3 bg-red-100 text-red-700 font-medium rounded-3xl hover:bg-red-200">RESET</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Individual 3-min timers storage
+        let threeMinTimers = Array(9).fill().map(() => ({
+            timeLeft: 180,
+            running: false,
+            interval: null
+        }));
+
+        function updateThreeMinDisplay(index) {
+            const min = String(Math.floor(threeMinTimers[index].timeLeft / 60)).padStart(2, '0');
+            const sec = String(threeMinTimers[index].timeLeft % 60).padStart(2, '0');
+            const el = document.getElementById(`timer_${index}-display`);
+            if (el) el.textContent = `${min}:${sec}`;
+        }
+
+        function startThreeMinTimer(index) {
+            const t = threeMinTimers[index];
+            if (t.running) return;
+            t.running = true;
+            document.getElementById(`timer_${index}-status`).textContent = 'RUNNING';
+            document.getElementById(`timer_${index}-status`).className = 'text-xs px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full font-medium';
+
+            t.interval = setInterval(() => {
+                if (t.timeLeft > 0) {
+                    t.timeLeft--;
+                    updateThreeMinDisplay(index);
+                } else {
+                    clearInterval(t.interval);
+                    t.running = false;
+                    document.getElementById(`timer_${index}-status`).textContent = 'DONE ✓';
+                    alert(`🙏 ${threeMinMantras[index]} chanting completed!`);
+                }
+            }, 1000);
+        }
+
+        function pauseThreeMinTimer(index) {
+            const t = threeMinTimers[index];
+            clearInterval(t.interval);
+            t.running = false;
+            document.getElementById(`timer_${index}-status`).textContent = 'PAUSED';
+        }
+
+        function resetThreeMinTimer(index) {
+            const t = threeMinTimers[index];
+            clearInterval(t.interval);
+            t.timeLeft = 180;
+            t.running = false;
+            updateThreeMinDisplay(index);
+            document.getElementById(`timer_${index}-status`).textContent = 'READY';
+        }
+
+        // Initialize everything
+        function initialize() {
+            renderTabeejChecklist();
+            renderThreeMinMantras();
+            updateFortyDisplay();
+        }
+
+        window.onload = initialize;
+    </script>
+</body>
+</html>
